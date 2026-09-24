@@ -1,0 +1,2304 @@
+{
+  "version": "2.0.0",
+  "system": {
+    "name": "Civic Achievements",
+    "market": "CA",
+    "locale": "en-CA",
+    "supported_locales": ["en-CA", "fr-CA"],
+    "currency": "XP",
+    "achievement_model": "event_driven",
+    "placeholder_image_url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+  },
+  "design_rules": {
+    "one_event_can_progress_multiple_achievements": true,
+    "achievements_are_one_time_by_default": true,
+    "progress_is_stored_per_user": true,
+    "progress_is_not_stored_in_achievement_definition": true,
+    "hidden_achievements_hide_criteria_until_unlock": true,
+    "validated_actions_are_preferred_over_raw_submission_volume": true,
+    "anti_spam": {
+      "count_only_validated_events": true,
+      "duplicate_events_do_not_count": true,
+      "rejected_events_do_not_count": true
+    }
+  },
+  "categories": [
+    {
+      "id": "civic_voice",
+      "name": "Civic Voice",
+      "icon": "🏛️"
+    },
+    {
+      "id": "city_care",
+      "name": "City Care",
+      "icon": "🏙️"
+    },
+    {
+      "id": "community",
+      "name": "Community",
+      "icon": "🤝"
+    },
+    {
+      "id": "green_city",
+      "name": "Green City",
+      "icon": "🌲"
+    },
+    {
+      "id": "mobility",
+      "name": "Mobility",
+      "icon": "🚲"
+    },
+    {
+      "id": "helping_others",
+      "name": "Helping Others",
+      "icon": "❤️"
+    },
+    {
+      "id": "city_explorer",
+      "name": "City Explorer",
+      "icon": "🧭"
+    },
+    {
+      "id": "citizen_journey",
+      "name": "Citizen Journey",
+      "icon": "⭐"
+    }
+  ],
+  "rarities": {
+    "common": {
+      "name": "Common",
+      "order": 1
+    },
+    "uncommon": {
+      "name": "Uncommon",
+      "order": 2
+    },
+    "rare": {
+      "name": "Rare",
+      "order": 3
+    },
+    "epic": {
+      "name": "Epic",
+      "order": 4
+    },
+    "legendary": {
+      "name": "Legendary",
+      "order": 5
+    },
+    "secret": {
+      "name": "Secret",
+      "order": 6
+    }
+  },
+  "criteria_types": {
+    "count": {
+      "description": "Count qualifying events.",
+      "progress": "integer"
+    },
+    "distinct_count": {
+      "description": "Count unique values from an event field.",
+      "progress": "integer_with_values"
+    },
+    "streak": {
+      "description": "Complete an event repeatedly within a defined time interval.",
+      "progress": "integer"
+    },
+    "sequence": {
+      "description": "Complete a defined sequence of events.",
+      "progress": "step_index"
+    },
+    "compound": {
+      "description": "All nested criteria must be completed.",
+      "progress": "nested"
+    },
+    "time_window": {
+      "description": "Complete an event a defined number of times inside a time window.",
+      "progress": "integer"
+    },
+    "location": {
+      "description": "Complete events in distinct or defined geographic areas.",
+      "progress": "integer_with_values"
+    },
+    "weather": {
+      "description": "Complete an event under defined weather conditions.",
+      "progress": "integer"
+    }
+  },
+  "events": {
+    "app_registered": {
+      "group": "onboarding"
+    },
+    "profile_completed": {
+      "group": "onboarding"
+    },
+    "first_city_selected": {
+      "group": "onboarding"
+    },
+    "city_info_viewed": {
+      "group": "civic_information"
+    },
+    "poll_completed": {
+      "group": "civic_interaction"
+    },
+    "consultation_completed": {
+      "group": "civic_interaction"
+    },
+    "survey_completed": {
+      "group": "civic_interaction"
+    },
+    "proposal_supported": {
+      "group": "civic_interaction"
+    },
+    "proposal_commented": {
+      "group": "civic_interaction"
+    },
+    "public_meeting_attended": {
+      "group": "civic_participation"
+    },
+    "civic_event_attended": {
+      "group": "civic_participation"
+    },
+    "report_submitted": {
+      "group": "city_care_action"
+    },
+    "report_validated": {
+      "group": "validated_city_care_action"
+    },
+    "report_resolved": {
+      "group": "meaningful_city_care_action"
+    },
+    "photo_added_to_report": {
+      "group": "city_care_action"
+    },
+    "report_followed": {
+      "group": "city_care_action"
+    },
+    "community_activity_completed": {
+      "group": "community_action"
+    },
+    "community_event_attended": {
+      "group": "community_action"
+    },
+    "local_group_joined": {
+      "group": "community_action"
+    },
+    "neighbour_help_verified": {
+      "group": "helping_others"
+    },
+    "volunteer_activity_verified": {
+      "group": "helping_others"
+    },
+    "item_donated_verified": {
+      "group": "helping_others"
+    },
+    "environmental_action_completed": {
+      "group": "environmental_action"
+    },
+    "tree_or_planting_activity_completed": {
+      "group": "environmental_action"
+    },
+    "waste_cleanup_completed": {
+      "group": "environmental_action"
+    },
+    "recycling_action_completed": {
+      "group": "environmental_action"
+    },
+    "walking_challenge_completed": {
+      "group": "mobility_action"
+    },
+    "cycling_challenge_completed": {
+      "group": "mobility_action"
+    },
+    "transit_challenge_completed": {
+      "group": "mobility_action"
+    },
+    "bike_share_trip_completed": {
+      "group": "mobility_action"
+    },
+    "car_free_day_completed": {
+      "group": "mobility_action"
+    },
+    "city_place_visited": {
+      "group": "city_exploration"
+    },
+    "neighbourhood_visited": {
+      "group": "city_exploration"
+    },
+    "park_visited": {
+      "group": "city_exploration"
+    },
+    "library_visited": {
+      "group": "city_exploration"
+    },
+    "museum_or_cultural_place_visited": {
+      "group": "city_exploration"
+    },
+    "seasonal_challenge_completed": {
+      "group": "seasonal"
+    }
+  },
+  "achievements": [
+    {
+      "id": "civic_voice_first_step",
+      "name": "First Step",
+      "description": "Complete your first civic activity.",
+      "category": "civic_voice",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 10
+      },
+      "criteria": {
+        "type": "count",
+        "event_group": "civic_interaction",
+        "target": 1
+      }
+    },
+    {
+      "id": "civic_voice_your_voice_matters",
+      "name": "Your Voice Matters",
+      "description": "Complete 3 civic polls or surveys.",
+      "category": "civic_voice",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 20
+      },
+      "criteria": {
+        "type": "count",
+        "events": [
+          "poll_completed",
+          "survey_completed"
+        ],
+        "target": 3
+      }
+    },
+    {
+      "id": "civic_voice_opinion_shaper",
+      "name": "Opinion Shaper",
+      "description": "Complete 10 civic polls or surveys.",
+      "category": "civic_voice",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 40
+      },
+      "criteria": {
+        "type": "count",
+        "events": [
+          "poll_completed",
+          "survey_completed"
+        ],
+        "target": 10
+      }
+    },
+    {
+      "id": "civic_voice_consultation_starter",
+      "name": "At the Table",
+      "description": "Participate in your first public consultation.",
+      "category": "civic_voice",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 25
+      },
+      "criteria": {
+        "type": "count",
+        "event": "consultation_completed",
+        "target": 1
+      }
+    },
+    {
+      "id": "civic_voice_consultation_regular",
+      "name": "Regular Contributor",
+      "description": "Participate in 5 public consultations.",
+      "category": "civic_voice",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 60
+      },
+      "criteria": {
+        "type": "count",
+        "event": "consultation_completed",
+        "target": 5
+      }
+    },
+    {
+      "id": "civic_voice_proposal_supporter",
+      "name": "Back the Ideas",
+      "description": "Support 5 community proposals.",
+      "category": "civic_voice",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 35
+      },
+      "criteria": {
+        "type": "count",
+        "event": "proposal_supported",
+        "target": 5
+      }
+    },
+    {
+      "id": "civic_voice_idea_contributor",
+      "name": "Idea Contributor",
+      "description": "Comment on 5 civic proposals.",
+      "category": "civic_voice",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 35
+      },
+      "criteria": {
+        "type": "count",
+        "event": "proposal_commented",
+        "target": 5
+      }
+    },
+    {
+      "id": "civic_voice_public_meeting",
+      "name": "Present",
+      "description": "Attend your first public meeting.",
+      "category": "civic_voice",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "count",
+        "event": "public_meeting_attended",
+        "target": 1
+      }
+    },
+    {
+      "id": "civic_voice_civic_regular",
+      "name": "Civic Regular",
+      "description": "Complete 20 civic activities.",
+      "category": "civic_voice",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 75
+      },
+      "criteria": {
+        "type": "count",
+        "events": [
+          "poll_completed",
+          "survey_completed",
+          "consultation_completed",
+          "proposal_supported",
+          "proposal_commented",
+          "public_meeting_attended",
+          "civic_event_attended"
+        ],
+        "target": 20
+      }
+    },
+    {
+      "id": "civic_voice_diverse_voice",
+      "name": "Many Ways to Speak",
+      "description": "Use 4 different types of civic participation.",
+      "category": "civic_voice",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 70
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "civic_activity_completed",
+        "field": "activity_type",
+        "target": 4
+      }
+    },
+    {
+      "id": "civic_voice_civic_enthusiast",
+      "name": "Civic Enthusiast",
+      "description": "Complete 50 civic activities.",
+      "category": "civic_voice",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 150
+      },
+      "criteria": {
+        "type": "count",
+        "events": [
+          "poll_completed",
+          "survey_completed",
+          "consultation_completed",
+          "proposal_supported",
+          "proposal_commented",
+          "public_meeting_attended",
+          "civic_event_attended"
+        ],
+        "target": 50
+      }
+    },
+    {
+      "id": "civic_voice_civic_champion",
+      "name": "Civic Champion",
+      "description": "Complete 100 meaningful civic activities.",
+      "category": "civic_voice",
+      "rarity": "legendary",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 300
+      },
+      "criteria": {
+        "type": "count",
+        "events": [
+          "consultation_completed",
+          "proposal_supported",
+          "proposal_commented",
+          "public_meeting_attended",
+          "civic_event_attended",
+          "survey_completed",
+          "poll_completed"
+        ],
+        "target": 100
+      }
+    },
+    {
+      "id": "city_care_first_report",
+      "name": "Eyes on the City",
+      "description": "Submit your first city issue report.",
+      "category": "city_care",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 15
+      },
+      "criteria": {
+        "type": "count",
+        "event": "report_submitted",
+        "target": 1
+      }
+    },
+    {
+      "id": "city_care_five_valid_reports",
+      "name": "Watchful Neighbour",
+      "description": "Submit 5 reports that are validated.",
+      "category": "city_care",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 40
+      },
+      "criteria": {
+        "type": "count",
+        "event": "report_validated",
+        "target": 5
+      }
+    },
+    {
+      "id": "city_care_twenty_valid_reports",
+      "name": "City Watch",
+      "description": "Have 20 reports validated.",
+      "category": "city_care",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 80
+      },
+      "criteria": {
+        "type": "count",
+        "event": "report_validated",
+        "target": 20
+      }
+    },
+    {
+      "id": "city_care_fifty_valid_reports",
+      "name": "City Sentinel",
+      "description": "Have 50 reports validated.",
+      "category": "city_care",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 175
+      },
+      "criteria": {
+        "type": "count",
+        "event": "report_validated",
+        "target": 50
+      }
+    },
+    {
+      "id": "city_care_issue_resolver",
+      "name": "Part of the Solution",
+      "description": "Have 5 reported issues resolved.",
+      "category": "city_care",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 75
+      },
+      "criteria": {
+        "type": "count",
+        "event": "report_resolved",
+        "target": 5
+      }
+    },
+    {
+      "id": "city_care_resolved_twenty",
+      "name": "Change in Motion",
+      "description": "Have 20 reported issues resolved.",
+      "category": "city_care",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 150
+      },
+      "criteria": {
+        "type": "count",
+        "event": "report_resolved",
+        "target": 20
+      }
+    },
+    {
+      "id": "city_care_photo_evidence",
+      "name": "Picture Says It All",
+      "description": "Add useful photographic evidence to 5 reports.",
+      "category": "city_care",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 45
+      },
+      "criteria": {
+        "type": "count",
+        "event": "photo_added_to_report",
+        "target": 5
+      }
+    },
+    {
+      "id": "city_care_follow_up",
+      "name": "Follow Through",
+      "description": "Follow 10 reports after submitting them.",
+      "category": "city_care",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "count",
+        "event": "report_followed",
+        "target": 10
+      }
+    },
+    {
+      "id": "city_care_category_explorer",
+      "name": "Something for Every Problem",
+      "description": "Submit validated reports across 5 different issue categories.",
+      "category": "city_care",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 70
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "report_validated",
+        "field": "issue_category",
+        "target": 5
+      }
+    },
+    {
+      "id": "city_care_neighbourhood_watch",
+      "name": "Neighbourhood Watch",
+      "description": "Have validated reports from 3 different neighbourhoods.",
+      "category": "city_care",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 80
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "report_validated",
+        "field": "neighbourhood_id",
+        "target": 3
+      }
+    },
+    {
+      "id": "city_care_city_guardian",
+      "name": "City Guardian",
+      "description": "Have 100 validated reports.",
+      "category": "city_care",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 300
+      },
+      "criteria": {
+        "type": "count",
+        "event": "report_validated",
+        "target": 100
+      }
+    },
+    {
+      "id": "city_care_perfect_followthrough",
+      "name": "Follow the Thread",
+      "description": "Submit a validated report, follow it, and see it resolved 5 times.",
+      "category": "city_care",
+      "rarity": "epic",
+      "hidden": true,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 125
+      },
+      "criteria": {
+        "type": "sequence",
+        "sequence": [
+          "report_validated",
+          "report_followed",
+          "report_resolved"
+        ],
+        "target_completions": 5
+      }
+    },
+    {
+      "id": "community_first_event",
+      "name": "Show Up",
+      "description": "Attend your first community event.",
+      "category": "community",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 20
+      },
+      "criteria": {
+        "type": "count",
+        "event": "community_event_attended",
+        "target": 1
+      }
+    },
+    {
+      "id": "community_five_events",
+      "name": "Neighbourhood Regular",
+      "description": "Attend 5 community events.",
+      "category": "community",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 40
+      },
+      "criteria": {
+        "type": "count",
+        "event": "community_event_attended",
+        "target": 5
+      }
+    },
+    {
+      "id": "community_twenty_events",
+      "name": "Community Fixture",
+      "description": "Attend 20 community events.",
+      "category": "community",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 100
+      },
+      "criteria": {
+        "type": "count",
+        "event": "community_event_attended",
+        "target": 20
+      }
+    },
+    {
+      "id": "community_activity_starter",
+      "name": "Get Involved",
+      "description": "Complete 3 community activities.",
+      "category": "community",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 25
+      },
+      "criteria": {
+        "type": "count",
+        "event": "community_activity_completed",
+        "target": 3
+      }
+    },
+    {
+      "id": "community_activity_regular",
+      "name": "Community Builder",
+      "description": "Complete 15 community activities.",
+      "category": "community",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 75
+      },
+      "criteria": {
+        "type": "count",
+        "event": "community_activity_completed",
+        "target": 15
+      }
+    },
+    {
+      "id": "community_group_joiner",
+      "name": "Find Your People",
+      "description": "Join 3 local community groups.",
+      "category": "community",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "local_group_joined",
+        "field": "group_id",
+        "target": 3
+      }
+    },
+    {
+      "id": "community_four_seasons",
+      "name": "All Year Around",
+      "description": "Participate in community activities during all four seasons.",
+      "category": "community",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 100
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "community_activity_completed",
+        "field": "season",
+        "target": 4
+      }
+    },
+    {
+      "id": "community_neighbourhoods",
+      "name": "Across the Neighbourhoods",
+      "description": "Participate in community activities in 5 different neighbourhoods.",
+      "category": "community",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 90
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "community_activity_completed",
+        "field": "neighbourhood_id",
+        "target": 5
+      }
+    },
+    {
+      "id": "community_consistent",
+      "name": "Keep Showing Up",
+      "description": "Complete at least one community activity every week for 8 consecutive weeks.",
+      "category": "community",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 150
+      },
+      "criteria": {
+        "type": "streak",
+        "event": "community_activity_completed",
+        "interval": "week",
+        "target": 8
+      }
+    },
+    {
+      "id": "community_connector",
+      "name": "The Connector",
+      "description": "Participate in 5 different types of community activities.",
+      "category": "community",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 100
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "community_activity_completed",
+        "field": "activity_type",
+        "target": 5
+      }
+    },
+    {
+      "id": "community_local_hero",
+      "name": "Local Hero",
+      "description": "Complete 50 verified community activities.",
+      "category": "community",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 225
+      },
+      "criteria": {
+        "type": "count",
+        "event": "community_activity_completed",
+        "target": 50
+      }
+    },
+    {
+      "id": "community_midnight_neighbour",
+      "name": "You Know Everyone",
+      "description": "Participate in activities with 10 different community organizations.",
+      "category": "community",
+      "rarity": "legendary",
+      "hidden": true,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 300
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "community_activity_completed",
+        "field": "organization_id",
+        "target": 10
+      }
+    },
+    {
+      "id": "green_city_first_action",
+      "name": "Greener Start",
+      "description": "Complete your first environmental action.",
+      "category": "green_city",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 15
+      },
+      "criteria": {
+        "type": "count",
+        "event": "environmental_action_completed",
+        "target": 1
+      }
+    },
+    {
+      "id": "green_city_five_actions",
+      "name": "Green Habit",
+      "description": "Complete 5 environmental actions.",
+      "category": "green_city",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 35
+      },
+      "criteria": {
+        "type": "count",
+        "event": "environmental_action_completed",
+        "target": 5
+      }
+    },
+    {
+      "id": "green_city_twenty_actions",
+      "name": "Green Routine",
+      "description": "Complete 20 environmental actions.",
+      "category": "green_city",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 80
+      },
+      "criteria": {
+        "type": "count",
+        "event": "environmental_action_completed",
+        "target": 20
+      }
+    },
+    {
+      "id": "green_city_cleanup",
+      "name": "Cleaner Streets",
+      "description": "Complete 5 verified waste cleanup activities.",
+      "category": "green_city",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "count",
+        "event": "waste_cleanup_completed",
+        "target": 5
+      }
+    },
+    {
+      "id": "green_city_tree_planter",
+      "name": "Planting Roots",
+      "description": "Participate in 3 verified tree or planting activities.",
+      "category": "green_city",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 60
+      },
+      "criteria": {
+        "type": "count",
+        "event": "tree_or_planting_activity_completed",
+        "target": 3
+      }
+    },
+    {
+      "id": "green_city_recycler",
+      "name": "Circular Mind",
+      "description": "Complete 10 verified recycling actions.",
+      "category": "green_city",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "count",
+        "event": "recycling_action_completed",
+        "target": 10
+      }
+    },
+    {
+      "id": "green_city_diverse_actions",
+      "name": "More Than One Green",
+      "description": "Complete 5 different types of environmental actions.",
+      "category": "green_city",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 90
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "environmental_action_completed",
+        "field": "action_type",
+        "target": 5
+      }
+    },
+    {
+      "id": "green_city_four_seasons",
+      "name": "Green Through the Seasons",
+      "description": "Complete environmental activities in all four seasons.",
+      "category": "green_city",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 100
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "environmental_action_completed",
+        "field": "season",
+        "target": 4
+      }
+    },
+    {
+      "id": "green_city_green_streak",
+      "name": "Green Momentum",
+      "description": "Complete an environmental action every week for 6 consecutive weeks.",
+      "category": "green_city",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 100
+      },
+      "criteria": {
+        "type": "streak",
+        "event": "environmental_action_completed",
+        "interval": "week",
+        "target": 6
+      }
+    },
+    {
+      "id": "green_city_eco_explorer",
+      "name": "Eco Explorer",
+      "description": "Complete environmental activities in 5 different locations.",
+      "category": "green_city",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 90
+      },
+      "criteria": {
+        "type": "location",
+        "event": "environmental_action_completed",
+        "field": "location_id",
+        "target": 5,
+        "unique": true
+      }
+    },
+    {
+      "id": "green_city_hundred_actions",
+      "name": "Green Citizen",
+      "description": "Complete 100 verified environmental actions.",
+      "category": "green_city",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 300
+      },
+      "criteria": {
+        "type": "count",
+        "event": "environmental_action_completed",
+        "target": 100
+      }
+    },
+    {
+      "id": "green_city_rain_or_shine",
+      "name": "Rain or Shine",
+      "description": "Complete 3 outdoor environmental activities during rainy weather.",
+      "category": "green_city",
+      "rarity": "secret",
+      "hidden": true,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 150
+      },
+      "criteria": {
+        "type": "weather",
+        "event": "environmental_action_completed",
+        "weather": "rain",
+        "target": 3
+      }
+    },
+    {
+      "id": "mobility_first_walk",
+      "name": "On Foot",
+      "description": "Complete your first walking challenge.",
+      "category": "mobility",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 15
+      },
+      "criteria": {
+        "type": "count",
+        "event": "walking_challenge_completed",
+        "target": 1
+      }
+    },
+    {
+      "id": "mobility_walker",
+      "name": "City Walker",
+      "description": "Complete 10 walking challenges.",
+      "category": "mobility",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 45
+      },
+      "criteria": {
+        "type": "count",
+        "event": "walking_challenge_completed",
+        "target": 10
+      }
+    },
+    {
+      "id": "mobility_cyclist",
+      "name": "Two Wheels",
+      "description": "Complete 10 cycling challenges.",
+      "category": "mobility",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "count",
+        "event": "cycling_challenge_completed",
+        "target": 10
+      }
+    },
+    {
+      "id": "mobility_transit_user",
+      "name": "Ride Together",
+      "description": "Complete 10 public transit challenges.",
+      "category": "mobility",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "count",
+        "event": "transit_challenge_completed",
+        "target": 10
+      }
+    },
+    {
+      "id": "mobility_bike_share",
+      "name": "Share the Ride",
+      "description": "Complete 5 bike-share trips.",
+      "category": "mobility",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 40
+      },
+      "criteria": {
+        "type": "count",
+        "event": "bike_share_trip_completed",
+        "target": 5
+      }
+    },
+    {
+      "id": "mobility_car_free",
+      "name": "Leave the Car",
+      "description": "Complete 5 verified car-free days.",
+      "category": "mobility",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "count",
+        "event": "car_free_day_completed",
+        "target": 5
+      }
+    },
+    {
+      "id": "mobility_three_modes",
+      "name": "Multi-Modal",
+      "description": "Use walking, cycling and public transit challenges.",
+      "category": "mobility",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 75
+      },
+      "criteria": {
+        "type": "compound",
+        "conditions": [
+          {
+            "type": "count",
+            "event": "walking_challenge_completed",
+            "target": 1
+          },
+          {
+            "type": "count",
+            "event": "cycling_challenge_completed",
+            "target": 1
+          },
+          {
+            "type": "count",
+            "event": "transit_challenge_completed",
+            "target": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "mobility_weekly",
+      "name": "Moving Every Week",
+      "description": "Complete a sustainable mobility activity every week for 8 weeks.",
+      "category": "mobility",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 120
+      },
+      "criteria": {
+        "type": "streak",
+        "event_group": "mobility_action",
+        "interval": "week",
+        "target": 8
+      }
+    },
+    {
+      "id": "mobility_neighbourhoods",
+      "name": "Across Town",
+      "description": "Complete mobility activities in 5 different neighbourhoods.",
+      "category": "mobility",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 90
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event_group": "mobility_action",
+        "field": "neighbourhood_id",
+        "target": 5
+      }
+    },
+    {
+      "id": "mobility_hundred_trips",
+      "name": "Always Moving",
+      "description": "Complete 100 sustainable mobility activities.",
+      "category": "mobility",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 250
+      },
+      "criteria": {
+        "type": "count",
+        "event_group": "mobility_action",
+        "target": 100
+      }
+    },
+    {
+      "id": "mobility_snow_day",
+      "name": "Winter Doesn't Stop Me",
+      "description": "Complete a sustainable mobility challenge during snowfall.",
+      "category": "mobility",
+      "rarity": "secret",
+      "hidden": true,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 125
+      },
+      "criteria": {
+        "type": "weather",
+        "event_group": "mobility_action",
+        "weather": "snow",
+        "target": 1
+      }
+    },
+    {
+      "id": "helping_others_first",
+      "name": "Lend a Hand",
+      "description": "Complete your first verified helping activity.",
+      "category": "helping_others",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 20
+      },
+      "criteria": {
+        "type": "count",
+        "event": "neighbour_help_verified",
+        "target": 1
+      }
+    },
+    {
+      "id": "helping_others_five",
+      "name": "Good Neighbour",
+      "description": "Complete 5 verified helping activities.",
+      "category": "helping_others",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 40
+      },
+      "criteria": {
+        "type": "count",
+        "event": "neighbour_help_verified",
+        "target": 5
+      }
+    },
+    {
+      "id": "helping_others_twenty",
+      "name": "Always There",
+      "description": "Complete 20 verified helping activities.",
+      "category": "helping_others",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 90
+      },
+      "criteria": {
+        "type": "count",
+        "event": "neighbour_help_verified",
+        "target": 20
+      }
+    },
+    {
+      "id": "helping_others_volunteer",
+      "name": "Volunteer Spirit",
+      "description": "Complete 5 verified volunteer activities.",
+      "category": "helping_others",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 75
+      },
+      "criteria": {
+        "type": "count",
+        "event": "volunteer_activity_verified",
+        "target": 5
+      }
+    },
+    {
+      "id": "helping_others_volunteer_twenty",
+      "name": "Community Volunteer",
+      "description": "Complete 20 verified volunteer activities.",
+      "category": "helping_others",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 150
+      },
+      "criteria": {
+        "type": "count",
+        "event": "volunteer_activity_verified",
+        "target": 20
+      }
+    },
+    {
+      "id": "helping_others_donor",
+      "name": "Give What You Can",
+      "description": "Complete 5 verified donation activities.",
+      "category": "helping_others",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 60
+      },
+      "criteria": {
+        "type": "count",
+        "event": "item_donated_verified",
+        "target": 5
+      }
+    },
+    {
+      "id": "helping_others_diverse_help",
+      "name": "Many Ways to Help",
+      "description": "Complete 4 different types of helping activities.",
+      "category": "helping_others",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 80
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "helping_activity_completed",
+        "field": "activity_type",
+        "target": 4
+      }
+    },
+    {
+      "id": "helping_others_streak",
+      "name": "Kindness Habit",
+      "description": "Complete at least one verified helping activity every month for 6 months.",
+      "category": "helping_others",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 120
+      },
+      "criteria": {
+        "type": "streak",
+        "event_group": "helping_others",
+        "interval": "month",
+        "target": 6
+      }
+    },
+    {
+      "id": "helping_others_hundred",
+      "name": "A Hundred Helping Hands",
+      "description": "Complete 100 verified helping activities.",
+      "category": "helping_others",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 300
+      },
+      "criteria": {
+        "type": "count",
+        "event_group": "helping_others",
+        "target": 100
+      }
+    },
+    {
+      "id": "helping_others_quiet_helper",
+      "name": "Quiet Helper",
+      "description": "Complete 10 verified helping activities without receiving a social reward.",
+      "category": "helping_others",
+      "rarity": "secret",
+      "hidden": true,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 150
+      },
+      "criteria": {
+        "type": "count",
+        "event": "neighbour_help_verified",
+        "target": 10,
+        "conditions": {
+          "social_reward_received": false
+        }
+      }
+    },
+    {
+      "id": "city_explorer_first_place",
+      "name": "First Discovery",
+      "description": "Visit your first civic or community place.",
+      "category": "city_explorer",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 10
+      },
+      "criteria": {
+        "type": "count",
+        "event": "city_place_visited",
+        "target": 1
+      }
+    },
+    {
+      "id": "city_explorer_five_places",
+      "name": "Getting Around",
+      "description": "Visit 5 different civic or community places.",
+      "category": "city_explorer",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 30
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "city_place_visited",
+        "field": "place_id",
+        "target": 5
+      }
+    },
+    {
+      "id": "city_explorer_twenty_places",
+      "name": "City Familiar",
+      "description": "Visit 20 different civic or community places.",
+      "category": "city_explorer",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 75
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "city_place_visited",
+        "field": "place_id",
+        "target": 20
+      }
+    },
+    {
+      "id": "city_explorer_neighbourhoods",
+      "name": "Neighbourhood Hopper",
+      "description": "Visit 5 different neighbourhoods.",
+      "category": "city_explorer",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "neighbourhood_visited",
+        "field": "neighbourhood_id",
+        "target": 5
+      }
+    },
+    {
+      "id": "city_explorer_ten_neighbourhoods",
+      "name": "Across the City",
+      "description": "Visit 10 different neighbourhoods.",
+      "category": "city_explorer",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 100
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "neighbourhood_visited",
+        "field": "neighbourhood_id",
+        "target": 10
+      }
+    },
+    {
+      "id": "city_explorer_parks",
+      "name": "Park Life",
+      "description": "Visit 10 different parks.",
+      "category": "city_explorer",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "park_visited",
+        "field": "place_id",
+        "target": 10
+      }
+    },
+    {
+      "id": "city_explorer_libraries",
+      "name": "Library Card",
+      "description": "Visit 5 different libraries.",
+      "category": "city_explorer",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 45
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "library_visited",
+        "field": "place_id",
+        "target": 5
+      }
+    },
+    {
+      "id": "city_explorer_culture",
+      "name": "Culture Seeker",
+      "description": "Visit 5 different museums or cultural places.",
+      "category": "city_explorer",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 75
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "museum_or_cultural_place_visited",
+        "field": "place_id",
+        "target": 5
+      }
+    },
+    {
+      "id": "city_explorer_four_seasons",
+      "name": "Four Seasons",
+      "description": "Explore the city during all four seasons.",
+      "category": "city_explorer",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 100
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "city_place_visited",
+        "field": "season",
+        "target": 4
+      }
+    },
+    {
+      "id": "city_explorer_city_map",
+      "name": "Know Your City",
+      "description": "Visit 50 unique civic, cultural or community places.",
+      "category": "city_explorer",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 200
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "city_place_visited",
+        "field": "place_id",
+        "target": 50
+      }
+    },
+    {
+      "id": "city_explorer_hidden_place",
+      "name": "Off the Map",
+      "description": "Discover a place that fewer than 1% of active users have visited.",
+      "category": "city_explorer",
+      "rarity": "secret",
+      "hidden": true,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 200
+      },
+      "criteria": {
+        "type": "location",
+        "event": "city_place_visited",
+        "field": "place_id",
+        "condition": {
+          "population_percentile": "bottom_1_percent"
+        },
+        "target": 1
+      }
+    },
+    {
+      "id": "citizen_journey_welcome",
+      "name": "Welcome, Citizen",
+      "description": "Create your account and enter the civic journey.",
+      "category": "citizen_journey",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 10
+      },
+      "criteria": {
+        "type": "count",
+        "event": "app_registered",
+        "target": 1
+      }
+    },
+    {
+      "id": "citizen_journey_profile",
+      "name": "Know Yourself",
+      "description": "Complete your civic profile.",
+      "category": "citizen_journey",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 15
+      },
+      "criteria": {
+        "type": "count",
+        "event": "profile_completed",
+        "target": 1
+      }
+    },
+    {
+      "id": "citizen_journey_city_selected",
+      "name": "This Is My City",
+      "description": "Select your city.",
+      "category": "citizen_journey",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 10
+      },
+      "criteria": {
+        "type": "count",
+        "event": "first_city_selected",
+        "target": 1
+      }
+    },
+    {
+      "id": "citizen_journey_first_week",
+      "name": "First Week",
+      "description": "Complete civic activities on 3 different days during your first week.",
+      "category": "citizen_journey",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 30
+      },
+      "criteria": {
+        "type": "time_window",
+        "event_group": "all_civic_actions",
+        "window": "first_7_days",
+        "distinct_field": "calendar_day",
+        "target": 3
+      }
+    },
+    {
+      "id": "citizen_journey_thirty_days",
+      "name": "Thirty Days In",
+      "description": "Remain active for 30 days.",
+      "category": "citizen_journey",
+      "rarity": "uncommon",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 50
+      },
+      "criteria": {
+        "type": "time_window",
+        "event_group": "any_civic_action",
+        "window": "30_days",
+        "distinct_field": "calendar_day",
+        "target": 10
+      }
+    },
+    {
+      "id": "citizen_journey_ninety_days",
+      "name": "Three Months",
+      "description": "Stay civically active for 90 days.",
+      "category": "citizen_journey",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 100
+      },
+      "criteria": {
+        "type": "time_window",
+        "event_group": "any_civic_action",
+        "window": "90_days",
+        "distinct_field": "calendar_day",
+        "target": 30
+      }
+    },
+    {
+      "id": "citizen_journey_six_months",
+      "name": "Here for the Long Run",
+      "description": "Stay civically active for 6 months.",
+      "category": "citizen_journey",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 200
+      },
+      "criteria": {
+        "type": "time_window",
+        "event_group": "any_civic_action",
+        "window": "180_days",
+        "distinct_field": "calendar_day",
+        "target": 60
+      }
+    },
+    {
+      "id": "citizen_journey_one_year",
+      "name": "One Year in the City",
+      "description": "Stay civically active for one year.",
+      "category": "citizen_journey",
+      "rarity": "legendary",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 500
+      },
+      "criteria": {
+        "type": "time_window",
+        "event_group": "any_civic_action",
+        "window": "365_days",
+        "distinct_field": "calendar_day",
+        "target": 120
+      }
+    },
+    {
+      "id": "citizen_journey_all_categories",
+      "name": "Well-Rounded Citizen",
+      "description": "Complete at least one achievement-producing activity in all 8 categories.",
+      "category": "citizen_journey",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 150
+      },
+      "criteria": {
+        "type": "distinct_count",
+        "event": "achievement_category_activity",
+        "field": "category",
+        "target": 8
+      }
+    },
+    {
+      "id": "citizen_journey_first_achievement",
+      "name": "Badge Earned",
+      "description": "Unlock your first achievement.",
+      "category": "citizen_journey",
+      "rarity": "common",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 10
+      },
+      "criteria": {
+        "type": "count",
+        "event": "achievement_unlocked",
+        "target": 1
+      }
+    },
+    {
+      "id": "citizen_journey_twenty_achievements",
+      "name": "Collector",
+      "description": "Unlock 20 achievements.",
+      "category": "citizen_journey",
+      "rarity": "rare",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 100
+      },
+      "criteria": {
+        "type": "count",
+        "event": "achievement_unlocked",
+        "target": 20
+      }
+    },
+    {
+      "id": "citizen_journey_fifty_achievements",
+      "name": "Achievement Hunter",
+      "description": "Unlock 50 achievements.",
+      "category": "citizen_journey",
+      "rarity": "epic",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 250
+      },
+      "criteria": {
+        "type": "count",
+        "event": "achievement_unlocked",
+        "target": 50
+      }
+    },
+    {
+      "id": "citizen_journey_master",
+      "name": "Citizen Journey",
+      "description": "Unlock 80 achievements.",
+      "category": "citizen_journey",
+      "rarity": "legendary",
+      "hidden": false,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 500
+      },
+      "criteria": {
+        "type": "count",
+        "event": "achievement_unlocked",
+        "target": 80
+      }
+    },
+    {
+      "id": "citizen_journey_secret_one",
+      "name": "???",
+      "description": "Some things are better discovered.",
+      "category": "citizen_journey",
+      "rarity": "secret",
+      "hidden": true,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 100
+      },
+      "criteria": {
+        "type": "compound",
+        "conditions": [
+          {
+            "type": "count",
+            "event": "report_resolved",
+            "target": 1
+          },
+          {
+            "type": "count",
+            "event": "community_activity_completed",
+            "target": 1
+          },
+          {
+            "type": "count",
+            "event": "environmental_action_completed",
+            "target": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "citizen_journey_secret_two",
+      "name": "The Early Bird",
+      "description": "Discover the right moment.",
+      "category": "citizen_journey",
+      "rarity": "secret",
+      "hidden": true,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 125
+      },
+      "criteria": {
+        "type": "time_window",
+        "event_group": "any_civic_action",
+        "window": "before_07_00",
+        "target": 3
+      }
+    },
+    {
+      "id": "citizen_journey_secret_three",
+      "name": "After Dark",
+      "description": "The city has another side after sunset.",
+      "category": "citizen_journey",
+      "rarity": "secret",
+      "hidden": true,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 125
+      },
+      "criteria": {
+        "type": "time_window",
+        "event_group": "any_civic_action",
+        "window": "after_21_00",
+        "target": 3
+      }
+    },
+    {
+      "id": "citizen_journey_secret_four",
+      "name": "Citizen of Everywhere",
+      "description": "Your activity has reached every major area of the city.",
+      "category": "citizen_journey",
+      "rarity": "legendary",
+      "hidden": true,
+      "image": {
+        "url": "https://i.postimg.cc/J76ZWQ6n/approved-by-mayor.png"
+      },
+      "reward": {
+        "xp": 400
+      },
+      "criteria": {
+        "type": "location",
+        "event_group": "all_civic_actions",
+        "field": "neighbourhood_id",
+        "target": "all_major_neighbourhoods",
+        "unique": true
+      }
+    }
+  ],
+  "user_achievement_state": {
+    "schema": {
+      "user_id": "string",
+      "achievement_id": "string",
+      "status": "locked|in_progress|unlocked",
+      "progress": {
+        "current": "number",
+        "target": "number",
+        "percentage": "number",
+        "values": "array|null",
+        "streak": "number|null",
+        "step": "number|null"
+      },
+      "unlocked_at": "datetime|null"
+    },
+    "example": {
+      "user_id": "user_123",
+      "achievement_id": "city_care_five_valid_reports",
+      "status": "in_progress",
+      "progress": {
+        "current": 3,
+        "target": 5,
+        "percentage": 60,
+        "values": [],
+        "streak": null,
+        "step": null
+      },
+      "unlocked_at": null
+    }
+  },
+  "event_payload_schema": {
+    "common": {
+      "event_id": "string",
+      "user_id": "string",
+      "event_type": "string",
+      "timestamp": "datetime",
+      "city_id": "string|null",
+      "neighbourhood_id": "string|null",
+      "location_id": "string|null",
+      "metadata": "object"
+    },
+    "report_validated": {
+      "issue_category": "string",
+      "neighbourhood_id": "string",
+      "location_id": "string"
+    },
+    "report_resolved": {
+      "issue_category": "string",
+      "neighbourhood_id": "string",
+      "location_id": "string",
+      "report_id": "string"
+    },
+    "community_activity_completed": {
+      "activity_type": "string",
+      "organization_id": "string",
+      "neighbourhood_id": "string",
+      "season": "spring|summer|fall|winter"
+    },
+    "environmental_action_completed": {
+      "action_type": "string",
+      "location_id": "string",
+      "season": "spring|summer|fall|winter",
+      "weather": "sun|cloud|rain|snow|other"
+    },
+    "mobility_action_completed": {
+      "action_type": "walking|cycling|transit|bike_share|car_free",
+      "neighbourhood_id": "string",
+      "weather": "sun|cloud|rain|snow|other"
+    },
+    "city_place_visited": {
+      "place_id": "string",
+      "place_type": "library|park|museum|cultural|civic|community|other",
+      "neighbourhood_id": "string",
+      "season": "spring|summer|fall|winter"
+    }
+  },
+  "achievement_engine": {
+    "evaluation": {
+      "trigger": "event_received",
+      "load_user_state": true,
+      "evaluate_matching_achievements": true,
+      "update_progress": true,
+      "unlock_when_criteria_satisfied": true,
+      "emit_unlock_event": true
+    },
+    "progress_rules": {
+      "count": "current = number_of_qualifying_events",
+      "distinct_count": "current = number_of_unique_field_values",
+      "streak": "current = consecutive_completed_intervals",
+      "sequence": "current = completed_sequence_steps",
+      "compound": "current = number_of_satisfied_conditions",
+      "time_window": "current = qualifying_events_inside_window",
+      "location": "current = unique_locations",
+      "weather": "current = qualifying_events_with_weather_condition"
+    },
+    "unlock_event": {
+      "event_type": "achievement_unlocked",
+      "payload": {
+        "achievement_id": "string",
+        "xp_awarded": "number",
+        "timestamp": "datetime"
+      }
+    }
+  }
+}
